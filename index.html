@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#020617;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+.stars{
+    position:fixed;
+    inset:0;
+    background: radial-gradient(white 1px, transparent 1px);
+    background-size:50px 50px;
+    animation: move 80s linear infinite;
+    opacity:0.12;
+    z-index:0;
+    pointer-events:none;
+}
+@keyframes move{
+    from{transform:translate(0,0);}
+    to{transform:translate(-300px,-300px);}
+}
+
+/* SCREEN SYSTEM */
+.screen{
+    display:none;
+    min-height:100vh;
+    width:100%;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    box-sizing:border-box;
+    position:relative;
+    z-index:2;
+}
+
+.screen.active{
+    display:flex;
+}
+
+/* BUTTONS */
+button{
+    padding:14px 26px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    margin-top:10px;
+    font-size:15px;
+    color:white;
+    background:linear-gradient(135deg,#5c8bff,#1d2a6b);
+    box-shadow:0 0 15px rgba(92,139,255,0.4);
+}
+
+/* MUSIC BUTTON */
+#musicBtn{
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    border:none;
+    z-index:99999;
+    background:#4f8cff;
+    color:white;
+    cursor:pointer;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:12px;
+    width:100%;
+    max-width:900px;
+}
+
+.card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.15);
+    padding:15px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    background:rgba(255,255,255,0.12);
+}
+
+/* POPUP */
+#popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.92);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.popup-content{
+    position:relative;
+    background:rgba(255,255,255,0.08);
+    padding:15px;
+    border-radius:20px;
+    width:90%;
+    max-width:380px;
+    text-align:center;
+    backdrop-filter:blur(10px);
+    animation:pop 0.3s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(0.85);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+.popup-content img{
+    width:100%;
+    border-radius:12px;
+    display:block;
+}
+
+/* CLOSE BUTTON (X) */
+.closeBtn{
+    position:absolute;
+    top:8px;
+    right:8px;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    border:none;
+    background:rgba(0,0,0,0.6);
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+/* COUNTDOWN */
+#countdown{
+    margin-top:10px;
+    font-size:15px;
+    opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- MUSIC -->
+<button id="musicBtn">🎵</button>
+
+<audio id="bgMusic" loop>
+    <source src="./song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<div class="screen active" id="intro">
+    <h1>✨ Our Story ✨</h1>
+
+    <h2>Since 2 June 2025 💙</h2>
+    <h3>Celebrating 1 Year Together ❤️</h3>
+
+    <div id="countdown"></div>
+
+    <button onclick="go('home')">Start Our Story ❤️</button>
+</div>
+
+<!-- HOME -->
+<div class="screen" id="home">
+
+    <div class="grid" id="grid"></div>
+
+    <button id="finalBtn" style="display:none" onclick="go('message')">
+        💌 Let’s continue our story
+    </button>
+
+    <button onclick="go('intro')">⬅ Back</button>
+</div>
+
+<!-- MESSAGE -->
+<div class="screen" id="message">
+    <h1>❤️ Heartwarming Message ❤️</h1>
+
+    <p style="max-width:600px;line-height:1.6;">
+        Lili my love men nhar lwl li tla9ina fih 3rft bli nti mchi tefla nrml 3rft bli nti tefla special swa men 39ala terbiya wla zin we clicked tem tem habina b3dana ou hobna b9a ykbr yom ba3d yom ba3d yom jaz 3am 3chna fih dahka ou el bekya fer7a ou hazna lsl fwtnaha kifkif jaz 3am ghir numero bsh hobna rah 9a3ed ykbr sah drna ghltat mi nchlh ma yzidoch yt3awdo nkbro m3a b3daaana nhbo b3dana for evr nhbk 3omri ou nmot 3lik ou n9olhalek lel mera 365 nhbk bzff
+    </p>
+
+    <button onclick="go('home')">⬅ Back</button>
+</div>
+
+<!-- POPUP -->
+<div id="popup">
+    <div class="popup-content">
+
+        <button class="closeBtn" onclick="closePopup()">✕</button>
+
+        <img id="img">
+        <p id="text"></p>
+
+    </div>
+</div>
+
+<script>
+
+/* SCREEN SWITCH */
+function go(id){
+    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+/* MUSIC */
+const musicBtn = document.getElementById("musicBtn");
+const bgMusic = document.getElementById("bgMusic");
+
+let playing = false;
+
+musicBtn.onclick = async () => {
+    if(!playing){
+        await bgMusic.play();
+        musicBtn.innerHTML = "⏸️";
+        playing = true;
+    }else{
+        bgMusic.pause();
+        musicBtn.innerHTML = "🎵";
+        playing = false;
+    }
+};
+
+/* COUNTDOWN */
+const startDate = new Date("2025-06-02T00:00:00");
+
+function updateCountdown(){
+const now = new Date();
+let diff = now - startDate;
+
+const seconds = Math.floor(diff / 1000);
+const minutes = Math.floor(seconds / 60);
+const hours = Math.floor(minutes / 60);
+const days = Math.floor(hours / 24);
+const years = Math.floor(days / 365);
+
+document.getElementById("countdown").innerHTML =
+years + "y ❤️ " +
+(days % 365) + "d ❤️ " +
+(hours % 24) + "h ❤️ " +
+(minutes % 60) + "m";
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+/* MONTHS */
+const months=[
+"First Talk ❤️","Stranger 😶","Love 💙","Trust 🤝",
+"Real Love ❤️","Getting Close 🌌","Memories 📸","The Forever Love ♾️",
+"Hard Times 🌧️","Fight ⚡","Future Plans 🌍","Forever ❤️"
+];
+
+/* IMAGES */
+const images=[
+"./img1.png","./img2.png","./img3.png","./img4.png",
+"./img5.png","./img6.png","./img7.png","./img8.png",
+"./img9.png","./img10.png","./img11.png","./img12.png"
+];
+
+let opened=new Set();
+
+const grid = document.getElementById("grid");
+
+/* BUILD MONTHS */
+months.forEach((m,i)=>{
+const div=document.createElement("div");
+div.className="card";
+div.innerText=m;
+
+div.onclick=()=>{
+openMonth(i);
+opened.add(i);
+
+if(opened.size===12){
+document.getElementById("finalBtn").style.display="block";
+}
+};
+
+grid.appendChild(div);
+});
+
+/* OPEN IMAGE */
+function openMonth(i){
+document.getElementById("img").src=images[i];
+document.getElementById("text").innerText=months[i];
+document.getElementById("popup").style.display="flex";
+}
+
+/* CLOSE POPUP */
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
